@@ -5,7 +5,7 @@ Donate link: https://paypal.me/digibrief
 Requires at least: 5.8
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -177,13 +177,12 @@ For support with the free version of CubeLaunch, please use the support forum on
 
 == Changelog ==
 
+= 1.0.1 =
+* Fix: Elementor placeholder visibility.
+
 = 1.0.0 =
 * Initial release.
 
-== Upgrade Notice ==
-
-= 1.0.0 =
-Initial public release.
 
 == Third Party Libraries ==
 

@@ -6,7 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /*
 Plugin Name: CubeLaunch
 Description: Displays rotatable shapes with customisable faces for shortcode or block editor insertion, or a separate Coming Soon override.
-Version: 1.0.0
+Version: 1.0.1
 Author: DigiBrief
 Text Domain: cubelaunch
 License: GPLv2 or later 
@@ -30,7 +30,7 @@ if ( ! defined( 'CUBELAUNCH_MAIN_FILE' ) ) {
 
 // --- Define Core Version Constant ---
 if ( ! defined( 'CUBELAUNCH_CORE_VERSION' ) ) {
-    define( 'CUBELAUNCH_CORE_VERSION', '1.0.0' );
+    define( 'CUBELAUNCH_CORE_VERSION', '1.0.1' );
 }
 
 // --- Show ‘Launching with CubeLaunch’ credit link ---
@@ -44,7 +44,12 @@ function cubelaunch_activate() {
 }
 register_activation_hook( CUBELAUNCH_MAIN_FILE, 'cubelaunch_activate' );
 
-
+// For placeholder to show in elementor editor where check customizer/widgets later
+function cubelaunch_is_elementor_edit_mode() : bool {
+    return defined( 'ELEMENTOR_VERSION' )
+        && class_exists( '\Elementor\Plugin' )
+        && \Elementor\Plugin::$instance->editor->is_edit_mode();
+}
 
 /**
  * Checks if the genuine CubeLaunch Pro add-on is active and loaded by
@@ -2004,25 +2009,26 @@ function cubelaunch_shape_shortcode_handler( $atts ) {
         $canvas_classes[]  = $user_class;
     }
 
-    // --- Customizer / Widgets placeholder ---
+    /* --- Customizer / Widgets / Page-Builder placeholder --- */
     if (
         ( function_exists( 'is_customize_preview' ) && is_customize_preview() )
         || ( is_admin() && isset( $GLOBALS['pagenow'] ) && $GLOBALS['pagenow'] === 'widgets.php' )
+        || ( defined( 'ELEMENTOR_VERSION' ) && class_exists( '\Elementor\Plugin' )
+            && \Elementor\Plugin::$instance->editor->is_edit_mode() )
     ) {
-        $placeholder_msg = esc_html__(
-            'CubeLaunch dimensions preview – shape spins and zooms (pinch) within it on the front‑end. Save and view the page to see your 3D shape.',
-            'cubelaunch'
+        $placeholder_msg = sprintf(
+            /* translators: 1: shortcode example, 2: CSS example */
+            __( 'CubeLaunch dimensions preview – shape spins and zooms (pinch) within it on the front-end. Save and view the page to see your 3D shape. Too big? Add a class on the shortcode, e.g. %1$s, and set max-width in Custom CSS, e.g. %2$s', 'cubelaunch' ),
+            '[cubelaunch_shape id="705" class="my-cube"]',
+            '.my-cube.cubelaunch-canvas {max-width:450px;}'
         );
 
         return sprintf(
-            '<div class="%1$s cubelaunch-placeholder" id="%2$s" data-config-id="%3$d" ' .
-                'style="position:relative;">' .
-                    /* NOTE: no width/height attributes here */
-                    '<canvas id="%4$s" class="%5$s" ' .
-                        'data-buf-w="1600" data-buf-h="1600" ' .
-                        'style="background:#f0f8ff;border:1px solid #ccc;display:block;"></canvas>' .
-                    '<div class="cubelaunch-placeholder-note" ' .
-                        'style="margin-top:10px;text-align:center;font-style:italic;color:#888;font-size:13px;">%6$s</div>' .
+            '<div class="%1$s cubelaunch-placeholder" id="%2$s" data-config-id="%3$d" style="position:relative;display:block;max-width:750px;margin:0 auto;">' .
+                /* canvas */
+                '<canvas id="%4$s" class="%5$s" data-buf-w="1600" data-buf-h="1600" style="background:#f0f8ff;border:1px solid #ccc;display:block;width:clamp(150px,75vmin,750px);height:auto;aspect-ratio:1/1;"></canvas>' .
+                /* overlay note */
+                '<span class="cubelaunch-placeholder-note" style="position:absolute;left:50%%;bottom:8px;transform:translateX(-50%%);width:90%%;max-width:calc(100%% - 16px);font-size:13px;line-height:1.3;text-align:center;color:#888;background:rgba(255,255,255,0.8);backdrop-filter:blur(2px);padding:4px 6px;border-radius:4px;">%6$s</span>' .
             '</div>',
             esc_attr( implode( ' ', $wrapper_classes ) ),
             esc_attr( $instance_id ),
@@ -2032,6 +2038,7 @@ function cubelaunch_shape_shortcode_handler( $atts ) {
             $placeholder_msg
         );
     }
+
 
     // ----------- FRONT-END PATH BELOW (unchanged) -----------
     if ( function_exists( 'cubelaunch_do_enqueue_scripts' ) ) {
