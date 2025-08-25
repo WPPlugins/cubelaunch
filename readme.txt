@@ -5,7 +5,7 @@ Donate link: https://paypal.me/digibrief
 Requires at least: 5.8
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -176,6 +176,12 @@ For support with the free version of CubeLaunch, please use the support forum on
 3. screenshot-3.png – Rendered interactive 3D shapes on the front-end.
 
 == Changelog ==
+
+= 1.0.2 =
+* Fix: Eliminated black halo/“shadow” around PNG/WebP textures with transparency on WebGL shapes. 
+  The fragment shader now composites the sampled texel **over white** using its alpha 
+  (`mix(vec3(1.0), texel.rgb, texel.a)`) instead of branching on `alpha == 0.0`. 
+  This prevents black-matte bleed from straight/lossy alpha during filtering/mipmapping.
 
 = 1.0.1 =
 * Fix: Elementor placeholder visibility.

@@ -6,7 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /*
 Plugin Name: CubeLaunch
 Description: Displays rotatable shapes with customisable faces for shortcode or block editor insertion, or a separate Coming Soon override.
-Version: 1.0.1
+Version: 1.0.2
 Author: DigiBrief
 Text Domain: cubelaunch
 License: GPLv2 or later 
@@ -30,7 +30,7 @@ if ( ! defined( 'CUBELAUNCH_MAIN_FILE' ) ) {
 
 // --- Define Core Version Constant ---
 if ( ! defined( 'CUBELAUNCH_CORE_VERSION' ) ) {
-    define( 'CUBELAUNCH_CORE_VERSION', '1.0.1' );
+    define( 'CUBELAUNCH_CORE_VERSION', '1.0.2' );
 }
 
 // --- Show ‘Launching with CubeLaunch’ credit link ---

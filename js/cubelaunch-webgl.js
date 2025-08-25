@@ -296,12 +296,10 @@ function initializeCubeLaunchInstance(instanceId, instanceData) {
     uniform sampler2D uSampler;
 
     void main(void) {
-      highp vec4 texelColor = texture2D(uSampler, vTextureCoord);
-      highp vec3 color = texelColor.rgb;
-      if (texelColor.a == 0.0) {
-          color = vec3(1.0, 1.0, 1.0);
-      }
-      gl_FragColor = vec4(color * vLighting, 1.0);
+        highp vec4 texel = texture2D(uSampler, vTextureCoord);
+        /* Composite over white to avoid black-matte bleed from straight/lossy alpha */
+        highp vec3 overWhite = mix(vec3(1.0, 1.0, 1.0), texel.rgb, texel.a);
+        gl_FragColor = vec4(overWhite * vLighting, 1.0);
     }
     `;
 
