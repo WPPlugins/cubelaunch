@@ -6,7 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /*
 Plugin Name: CubeLaunch
 Description: Displays rotatable shapes with customisable faces for shortcode or block editor insertion, or a separate Coming Soon override.
-Version: 1.0.2
+Version: 1.0.3
 Author: DigiBrief
 Text Domain: cubelaunch
 License: GPLv2 or later 
@@ -30,7 +30,7 @@ if ( ! defined( 'CUBELAUNCH_MAIN_FILE' ) ) {
 
 // --- Define Core Version Constant ---
 if ( ! defined( 'CUBELAUNCH_CORE_VERSION' ) ) {
-    define( 'CUBELAUNCH_CORE_VERSION', '1.0.2' );
+    define( 'CUBELAUNCH_CORE_VERSION', '1.0.3' );
 }
 
 // --- Show ‘Launching with CubeLaunch’ credit link ---
@@ -1713,32 +1713,33 @@ function cubelaunch_save_shape_meta( $post_id, $post ) {
 		}
 
 		/* ───── Media URL ───── */
-        // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-        if ( isset( $_POST[ $media_key ] ) ) {
-            // 1. Pull raw input once, unslash it immediately. 
-            $media_raw = wp_unslash( $_POST[ $media_key ] );
+		/* 
+		 * Use filter_input() to satisfy Plugin Check/WordPressCS security sniff.
+		 * This replaces direct access to $_POST[ $media_key ].
+		 */
+		$media_raw       = filter_input( INPUT_POST, $media_key, FILTER_UNSAFE_RAW );
+		$sanitized_value = '';
 
-            // 2. Trim + esc_url_raw() sanitises & validates the URL.
-            $sanitized_value = esc_url_raw( trim( $media_raw ) );
-        } else {
-            $sanitized_value = '';
-        }
+		if ( is_string( $media_raw ) && '' !== $media_raw ) {
+			// Unslash and sanitize the URL.
+			$sanitized_value = esc_url_raw( trim( wp_unslash( $media_raw ) ) );
+		}
 
-        if ( '' !== $sanitized_value ) {
-            $path           = wp_parse_url( $sanitized_value, PHP_URL_PATH );
-            $file_extension = strtolower( pathinfo( $path, PATHINFO_EXTENSION ) );
-            $video_exts     = [ 'mp4', 'webm', 'mov', 'ogv' ];
+		if ( '' !== $sanitized_value ) {
+			$path           = wp_parse_url( $sanitized_value, PHP_URL_PATH );
+			$file_extension = strtolower( pathinfo( $path, PATHINFO_EXTENSION ) );
 
-            if ( in_array( $file_extension, $video_exts, true ) ) {
-                $sanitized_value = ''; // Core rejects video URLs
-            }
-        }
+			// Core rejects video URLs in this field
+			if ( in_array( $file_extension, $video_exts, true ) ) {
+				$sanitized_value = ''; 
+			}
+		}
 
-        if ( '' !== $sanitized_value ) {
-            update_post_meta( $post_id, $media_key, $sanitized_value );
-        } else {
-            delete_post_meta( $post_id, $media_key );
-        }
+		if ( '' !== $sanitized_value ) {
+			update_post_meta( $post_id, $media_key, $sanitized_value );
+		} else {
+			delete_post_meta( $post_id, $media_key );
+		}
 
 		/* Remove Pro‑only meta for this face */
 		$pro_keys = [

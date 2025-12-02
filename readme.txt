@@ -3,9 +3,9 @@ Contributors: digibrief
 Tags: 3d, webgl, coming soon, block, shortcode
 Donate link: https://paypal.me/digibrief
 Requires at least: 5.8
-Tested up to: 6.8
+Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -176,6 +176,11 @@ For support with the free version of CubeLaunch, please use the support forum on
 3. screenshot-3.png – Rendered interactive 3D shapes on the front-end.
 
 == Changelog ==
+
+= 1.0.3 =
+* Update: Confirmed compatibility with WordPress 6.9.
+* Security/Standards: Replaced direct $_POST access with filter_input() and improved sanitization to comply with Plugin Check.
+* Standards: Prefixed global-scope variables in template and uninstall files to prevent potential conflicts.
 
 = 1.0.2 =
 * Fix: Eliminated black halo/“shadow” around PNG/WebP textures with transparency on WebGL shapes. 

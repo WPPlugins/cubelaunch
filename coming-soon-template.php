@@ -7,18 +7,19 @@ Template Name: CubeLaunch Coming Soon Template
 */
 
 // Retrieve options once at the top
-$options = get_option('cubelaunch_settings');
-if (!is_array($options)) {
-    $options = [];
+// RENAMED VARIABLES to satisfy PrefixAllGlobals check
+$cubelaunch_options = get_option('cubelaunch_settings');
+if (!is_array($cubelaunch_options)) {
+    $cubelaunch_options = [];
 }
-$title_text = isset($options['cubelaunch_title']) ? $options['cubelaunch_title'] : '';
-$about_text = isset($options['cubelaunch_about_text']) ? $options['cubelaunch_about_text'] : '';
-$show_title = !empty($options['display_title']) && !empty($title_text);
-$show_about = !empty($options['display_about_text']) && !empty($about_text);
-$show_form  = !empty($options['display_subscription_form']);
+$cubelaunch_title_text = isset($cubelaunch_options['cubelaunch_title']) ? $cubelaunch_options['cubelaunch_title'] : '';
+$cubelaunch_about_text = isset($cubelaunch_options['cubelaunch_about_text']) ? $cubelaunch_options['cubelaunch_about_text'] : '';
+$cubelaunch_show_title = !empty($cubelaunch_options['display_title']) && !empty($cubelaunch_title_text);
+$cubelaunch_show_about = !empty($cubelaunch_options['display_about_text']) && !empty($cubelaunch_about_text);
+$cubelaunch_show_form  = !empty($cubelaunch_options['display_subscription_form']);
 
 // Get the General Text Color setting (provide a default)
-$general_text_color = isset($options['text_color']) ? sanitize_hex_color($options['text_color']) : '#FFFFFF'; // Default to white
+$cubelaunch_text_color = isset($cubelaunch_options['text_color']) ? sanitize_hex_color($cubelaunch_options['text_color']) : '#FFFFFF'; // Default to white
 
 ?>
 <!DOCTYPE html>
@@ -69,13 +70,13 @@ $general_text_color = isset($options['text_color']) ? sanitize_hex_color($option
         <div id="cubelaunch-container">
 
             <?php // --- Display Title ---
-            if ( $show_title ): ?>
+            if ( $cubelaunch_show_title ): ?>
                 <header class="cubelaunch-title">
                     <?php // Apply the General Text Color as an inline style to the H1 ?>
-                    <h1 style="color: <?php echo esc_attr( $general_text_color ); ?>;">
+                    <h1 style="color: <?php echo esc_attr( $cubelaunch_text_color ); ?>;">
                         <?php
                             // Output sanitized title. Use nl2br() if needed.
-                            echo wp_kses_post( nl2br( $title_text ) );
+                            echo wp_kses_post( nl2br( $cubelaunch_title_text ) );
                         ?>
                     </h1>
                 </header>
@@ -86,28 +87,28 @@ $general_text_color = isset($options['text_color']) ? sanitize_hex_color($option
             </main>
 
             <?php // --- Display About Text ---
-            if ( $show_about ) : ?>
+            if ( $cubelaunch_show_about ) : ?>
                 <section id="about-section" class="cubelaunch-about">
                     <!-- Apply the General Text Color as an inline style -->
-                    <div class="cubelaunch-text" style="color: <?php echo esc_attr( $general_text_color ); ?>;">
+                    <div class="cubelaunch-text" style="color: <?php echo esc_attr( $cubelaunch_text_color ); ?>;">
                         <?php
-                            echo wp_kses_post( wpautop( $about_text ) );
+                            echo wp_kses_post( wpautop( $cubelaunch_about_text ) );
                         ?>
                     </div>
                 </section>
             <?php endif; ?>
 
             <?php // --- Display Subscription Form ---
-            if ( $show_form ): // $show_form is still controlled by 'display_subscription_form' checkbox
-                $form_integration_code = isset($options['subscription_form_integration']) ? $options['subscription_form_integration'] : '';
+            if ( $cubelaunch_show_form ): // $show_form is still controlled by 'display_subscription_form' checkbox
+                $cubelaunch_form_code = isset($cubelaunch_options['subscription_form_integration']) ? $cubelaunch_options['subscription_form_integration'] : '';
             ?>
                 <section id="subscription-section" class="cubelaunch-subscription">
                     <?php
-                    if ( !empty($form_integration_code) ) {
-                        echo do_shortcode( wp_kses_post( $form_integration_code ) ); // Process shortcodes and sanitize
+                    if ( !empty($cubelaunch_form_code) ) {
+                        echo do_shortcode( wp_kses_post( $cubelaunch_form_code ) ); // Process shortcodes and sanitize
                     } else {
                         // Optional: Display a message if the form code is empty but display is checked
-                        echo '<p style="color:' . esc_attr( $general_text_color ) . ';">' . esc_html__( '[Subscription form content to be configured in settings.]', 'cubelaunch' ) . '</p>';
+                        echo '<p style="color:' . esc_attr( $cubelaunch_text_color ) . ';">' . esc_html__( '[Subscription form content to be configured in settings.]', 'cubelaunch' ) . '</p>';
                     }
                     ?>
                 </section>
@@ -118,17 +119,17 @@ $general_text_color = isset($options['text_color']) ? sanitize_hex_color($option
     </div><!-- /#cubelaunch-coming-soon-overlay -->
     <?php
     /* ---------- CubeLaunch credit link ---------- */
-    if ( ! empty( $options['show_credit_link'] ) ) {
+    if ( ! empty( $cubelaunch_options['show_credit_link'] ) ) {
 
         // Only show when the user has enabled it (default is off in .org).
         // If explicitly opted in, allow referrer (strict policy) and remove nofollow/noreferrer.
-        $opted_in = ! empty( $options['credit_link_opted_in'] );
+        $cubelaunch_opted_in = ! empty( $cubelaunch_options['credit_link_opted_in'] );
 
-        $rel_attr = $opted_in
+        $cubelaunch_rel_attr = $cubelaunch_opted_in
             ? 'ugc noopener'
             : 'nofollow ugc noopener noreferrer';
 
-        $ref_policy = $opted_in
+        $cubelaunch_ref_policy = $cubelaunch_opted_in
             ? 'strict-origin-when-cross-origin'
             : 'no-referrer';
 
@@ -151,10 +152,10 @@ $general_text_color = isset($options['text_color']) ? sanitize_hex_color($option
          </a>
      </footer>',
     esc_url( 'https://digibrief.com/' ),
-    esc_attr( $rel_attr ),
-    esc_attr( $general_text_color ),
+    esc_attr( $cubelaunch_rel_attr ),
+    esc_attr( $cubelaunch_text_color ),
     esc_html__( 'Powered by CubeLaunch', 'cubelaunch' ),
-    esc_attr( $ref_policy )
+    esc_attr( $cubelaunch_ref_policy )
 );
     }
     /* ---------- /credit link ---------- */
