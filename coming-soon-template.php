@@ -27,7 +27,7 @@ $cubelaunch_text_color = isset($cubelaunch_options['text_color']) ? sanitize_hex
 <head>
     <meta charset="<?php bloginfo( 'charset' ); ?>" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title><?php echo esc_html( get_bloginfo( 'name' ) ); ?> – <?php esc_html_e( 'Coming Soon', 'cubelaunch' ); ?></title>
+    <title><?php echo esc_html( cubelaunch_get_coming_soon_document_title() ); ?></title>
     <?php wp_head(); ?>
 </head>
 <body <?php body_class('cubelaunch-coming-soon-active'); ?>>

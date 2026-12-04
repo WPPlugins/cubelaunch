@@ -717,7 +717,7 @@ function attachEventHandlers() {
             <div id="cubelaunch-cropper-modal" class="cubelaunch-cropper-modal">
                 <div class="cubelaunch-cropper-content">
                      <h2 id="cubelaunch-cropper-title" style="text-align: center; margin-bottom: 15px;">${modalTitle}</h2>
-                     <div class="cubelaunch-cropper-image-wrapper" style="position: relative; overflow: hidden; max-height: 70vh;">
+                     <div class="cubelaunch-cropper-image-wrapper">
                         <img id="cubelaunch-cropper-image" src="" alt="${__( 'altImageCropper', 'Image Cropper' )}" style="max-width: 100%;">
                         <div id="cubelaunch-triangle-overlay" style="position: absolute; top: 0; left: 0; display: none; pointer-events: none;">
                              <svg width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none">
@@ -763,6 +763,50 @@ function attachEventHandlers() {
             applyConditionalVisibility($('body'));
         }
         
+        // Restore only a submitted Coming Soon form, after initial layout work.
+        function initializeComingSoonScroll() {
+            const pageUrl = new URL(window.location.href);
+            if (pageUrl.searchParams.get('page') !== 'cubelaunch-coming-soon') return;
+            const optionPage = document.querySelector('form[action="options.php"] input[name="option_page"][value="cubelaunchSettings"]');
+            if (!optionPage) return;
+            const key = 'cubelaunch:coming-soon:scroll:' + window.location.pathname;
+            optionPage.form.addEventListener('submit', function() {
+                try { window.sessionStorage.setItem(key, String(window.scrollY)); } catch {}
+            });
+            let saved;
+            try {
+                saved = window.sessionStorage.getItem(key);
+            } catch { return; }
+            function clearSaved() {
+                try { window.sessionStorage.removeItem(key); } catch {}
+            }
+            if (saved === null) return;
+            if (pageUrl.searchParams.get('settings-updated') !== 'true') {
+                clearSaved();
+                return;
+            }
+            const position = Number(saved);
+            if (!Number.isFinite(position) || position < 0) {
+                clearSaved();
+                return;
+            }
+            function restore() {
+                window.requestAnimationFrame(function() {
+                    window.requestAnimationFrame(function() {
+                        window.scrollTo({ top: position, left: 0, behavior: 'instant' });
+                        clearSaved();
+                    });
+                });
+            }
+            function afterLoad() {
+                if ($.active) $(document).one('ajaxStop.cubelaunchScroll', restore);
+                else restore();
+            }
+            if (document.readyState === 'complete') afterLoad();
+            else window.addEventListener('load', afterLoad, { once: true });
+        }
+        initializeComingSoonScroll();
+
         window.CubeLaunchAdmin = {
             initialize: initializeCubelaunchAdmin,
             applyVisibility: applyConditionalVisibility

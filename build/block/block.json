@@ -1,5 +1,5 @@
 {
-  "apiVersion": 2,
+  "apiVersion": 3,
   "name": "cubelaunch/shape",
   "title": "CubeLaunch Shape",
   "category": "widgets",
@@ -46,6 +46,5 @@
   "textdomain": "cubelaunch",
   "editorScript": "file:../../build/index.js",
   "editorStyle": "file:../../build/index.css",
-  "style": "file:../../build/style-index.css",
-  "render": "cubelaunch_render_shape_block"
+  "style": "file:../../build/style-index.css"
 }

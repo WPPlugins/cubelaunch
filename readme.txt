@@ -2,10 +2,10 @@
 Contributors: digibrief
 Tags: 3d, webgl, coming soon, block, shortcode
 Donate link: https://paypal.me/digibrief
-Requires at least: 5.8
-Tested up to: 6.9
+Requires at least: 6.6
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -177,6 +177,19 @@ For support with the free version of CubeLaunch, please use the support forum on
 
 == Changelog ==
 
+= 1.0.4 =
+* Update: Added compatibility with WordPress 7.1 and updated block metadata to Block API v3.
+* Update: Raised the minimum supported WordPress version to 6.6.
+* Update: Upgraded Cropper.js to 1.7.0 and gl-matrix to 3.4.4.
+* Improvement: Improved the image cropper layout and usability on phones.
+* Improvement: Restores the settings-page scroll position after saving cropped media.
+* Improvement: Added additional Save Changes button near the top of the Coming Soon settings page.
+* Improvement: Reworked Coming Soon request handling, redirects, REST access, robots and sitemap behaviour.
+* Improvement: Added a configurable browser/search title suffix for Coming Soon mode.
+* Fix: Improved settings sanitization and partial-form saving so unrelated CubeLaunch settings are preserved.
+* Fix: Improved compatibility when Core and Pro are updated in different orders.
+* Security/Standards: Hardened request handling and sanitization and resolved all Core Plugin Check warnings.
+
 = 1.0.3 =
 * Update: Confirmed compatibility with WordPress 6.9.
 * Security/Standards: Replaced direct $_POST access with filter_input() and improved sanitization to comply with Plugin Check.
@@ -200,13 +213,13 @@ For support with the free version of CubeLaunch, please use the support forum on
 This plugin incorporates the following third-party libraries. We are grateful to their developers for making their work available.
 
 *   **glMatrix**
-    *   Source: Originally from https://cdnjs.cloudflare.com/ajax/libs/gl-matrix/2.8.1/gl-matrix-min.js (Now bundled locally in `/vendor/js/`)
+    *   Source: Official gl-matrix 3.4.4 npm package, https://registry.npmjs.org/gl-matrix/-/gl-matrix-3.4.4.tgz (bundled locally in `/vendor/js/`)
     *   License: MIT License
     *   License URI: https://github.com/toji/gl-matrix/blob/master/LICENSE.md
-    *   Copyright (c) 2015-2021, Brandon Jones, Colin MacKenzie IV.
+    *   Copyright (c) 2015-2025, Brandon Jones, Colin MacKenzie IV.
 
 *   **Cropper.js**
-    *   Source: Originally from https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.12/cropper.min.js (Now bundled locally in `/vendor/js/`)
+    *   Source: Official Cropper.js 1.7.0 npm package, https://registry.npmjs.org/cropperjs/-/cropperjs-1.7.0.tgz (bundled locally in `/vendor/js/` and `/vendor/css/`)
     *   License: MIT License
-    *   License URI: https://github.com/fengyuanchen/cropperjs/blob/main/LICENSE
+    *   License URI: https://github.com/fengyuanchen/cropperjs/blob/v1.7.0/LICENSE
     *   Copyright (c) 2015-present Chen Fengyuan

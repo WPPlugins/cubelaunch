@@ -1,15 +1,15 @@
-# Copyright (C) 2025 DigiBrief
+# Copyright (C) 2026 DigiBrief
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: CubeLaunch 1.0.0\n"
+"Project-Id-Version: CubeLaunch 1.0.4\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/cubelaunch\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2025-08-06T09:25:58+00:00\n"
+"POT-Creation-Date: 2026-11-18T16:34:32+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: cubelaunch\n"
@@ -29,781 +29,603 @@ msgstr ""
 msgid "DigiBrief"
 msgstr ""
 
-#: coming-soon-template.php:29
-#: cubelaunch/coming-soon-template.php:29
-msgid "Coming Soon"
-msgstr ""
-
-#: coming-soon-template.php:110
-#: cubelaunch/coming-soon-template.php:110
+#: coming-soon-template.php:111
 msgid "[Subscription form content to be configured in settings.]"
 msgstr ""
 
-#: coming-soon-template.php:156
-#: cubelaunch/coming-soon-template.php:156
+#: coming-soon-template.php:157
 msgid "Powered by CubeLaunch"
 msgstr ""
 
-#: cubelaunch.php:213
-#: cubelaunch/cubelaunch.php:213
+#: cubelaunch.php:224
 msgid "An error occurred compiling the [SHADER_TYPE] shader: [ERROR_INFO]"
 msgstr ""
 
-#: cubelaunch.php:214
-#: cubelaunch/cubelaunch.php:214
+#: cubelaunch.php:225
 msgid "Unable to initialize WebGL. Your browser or machine may not support it. Error: [ERROR_MESSAGE]"
 msgstr ""
 
-#: cubelaunch.php:215
-#: cubelaunch/cubelaunch.php:215
+#: cubelaunch.php:226
 msgid "WebGL is not supported or is disabled in your browser."
 msgstr ""
 
-#: cubelaunch.php:323
-#: cubelaunch/cubelaunch.php:323
+#: cubelaunch.php:334
 msgid "Loading…"
 msgstr ""
 
-#: cubelaunch.php:324
-#: cubelaunch/cubelaunch.php:324
+#: cubelaunch.php:335
 msgid "Warning:"
 msgstr ""
 
-#: cubelaunch.php:325
-#: cubelaunch/cubelaunch.php:325
+#: cubelaunch.php:336
 msgid "Error:"
 msgstr ""
 
-#: cubelaunch.php:326
-#: cubelaunch/cubelaunch.php:326
+#: cubelaunch.php:337
 msgid "AJAX Request Failed:"
 msgstr ""
 
-#: cubelaunch.php:327
-#: cubelaunch/cubelaunch.php:327
+#: cubelaunch.php:338
 msgid "Server returned an empty response."
 msgstr ""
 
-#: cubelaunch.php:328
-#: cubelaunch/cubelaunch.php:328
+#: cubelaunch.php:339
 msgid "Unknown error loading fields."
 msgstr ""
 
-#: cubelaunch.php:448
-#: cubelaunch/cubelaunch.php:448
+#: cubelaunch.php:459
 msgid "Manage general CubeLaunch settings. API keys and Pro License activation are available below when the Pro version is active."
 msgstr ""
 
-#: cubelaunch.php:464
-#: cubelaunch/cubelaunch.php:464
+#: cubelaunch.php:475
 msgid "Save API & License Settings"
 msgstr ""
 
-#: cubelaunch.php:479
-#: cubelaunch/cubelaunch.php:479
+#: cubelaunch.php:494
 msgid "General Settings"
 msgstr ""
 
-#: cubelaunch.php:481
-#: cubelaunch/cubelaunch.php:481
+#: cubelaunch.php:496
 msgid "Enable Coming Soon"
 msgstr ""
 
-#: cubelaunch.php:482
-#: cubelaunch/cubelaunch.php:482
+#: cubelaunch.php:497
 msgid "Select Shape"
 msgstr ""
 
-#: cubelaunch.php:484
-#: cubelaunch/cubelaunch.php:484
+#: cubelaunch.php:499
 msgid "Display Title"
 msgstr ""
 
-#: cubelaunch.php:485
-#: cubelaunch/cubelaunch.php:485
+#: cubelaunch.php:500
 msgid "Coming Soon Title"
 msgstr ""
 
-#: cubelaunch.php:486
-#: cubelaunch/cubelaunch.php:486
+#: cubelaunch.php:501
+msgid "Browser / Search Title Suffix"
+msgstr ""
+
+#: cubelaunch.php:502
 msgid "Display About Text"
 msgstr ""
 
-#: cubelaunch.php:487
-#: cubelaunch/cubelaunch.php:487
+#: cubelaunch.php:503
 msgid "About Text"
 msgstr ""
 
-#: cubelaunch.php:488
-#: cubelaunch/cubelaunch.php:488
+#: cubelaunch.php:504
 msgid "Display Subscription Form"
 msgstr ""
 
-#: cubelaunch.php:490
-#: cubelaunch/cubelaunch.php:490
+#: cubelaunch.php:506
 msgid "Subscription Form Integration"
 msgstr ""
 
-#: cubelaunch.php:492
-#: cubelaunch/cubelaunch.php:492
+#: cubelaunch.php:508
 msgid "Show “Powered By CubeLaunch” link"
 msgstr ""
 
-#: cubelaunch.php:493
-#: cubelaunch.php:1467
-#: cubelaunch/cubelaunch.php:493
-#: cubelaunch/cubelaunch.php:1467
+#: cubelaunch.php:509
+#: cubelaunch.php:1370
 msgid "Background Color"
 msgstr ""
 
-#: cubelaunch.php:494
-#: cubelaunch/cubelaunch.php:494
+#: cubelaunch.php:510
 msgid "General Text Color"
 msgstr ""
 
-#: cubelaunch.php:497
-#: cubelaunch/cubelaunch.php:497
+#: cubelaunch.php:513
 msgid "Face Fields"
 msgstr ""
 
 #. translators: %1$s is the face label (e.g. “Front”, “Back”, etc.).
-#: cubelaunch.php:523
-#: cubelaunch/cubelaunch.php:523
+#: cubelaunch.php:539
 #, php-format
 msgid "%1$s Data Source"
 msgstr ""
 
-#: cubelaunch.php:538
-#: cubelaunch.php:1329
-#: cubelaunch.php:1533
-#: cubelaunch.php:1843
-#: cubelaunch/cubelaunch.php:538
-#: cubelaunch/cubelaunch.php:1329
-#: cubelaunch/cubelaunch.php:1533
-#: cubelaunch/cubelaunch.php:1843
+#: cubelaunch.php:554
+#: cubelaunch.php:1232
+#: cubelaunch.php:1436
+#: cubelaunch.php:1722
 msgid "Media (Image/Video)"
 msgstr ""
 
-#: cubelaunch.php:560
-#: cubelaunch.php:1346
-#: cubelaunch.php:1543
-#: cubelaunch.php:1852
-#: cubelaunch/cubelaunch.php:560
-#: cubelaunch/cubelaunch.php:1346
-#: cubelaunch/cubelaunch.php:1543
-#: cubelaunch/cubelaunch.php:1852
+#: cubelaunch.php:576
+#: cubelaunch.php:1249
+#: cubelaunch.php:1446
+#: cubelaunch.php:1731
 msgid "Texture Rotation"
 msgstr ""
 
-#: cubelaunch.php:571
-#: cubelaunch.php:1357
-#: cubelaunch.php:1556
-#: cubelaunch.php:1864
-#: cubelaunch/cubelaunch.php:571
-#: cubelaunch/cubelaunch.php:1357
-#: cubelaunch/cubelaunch.php:1556
-#: cubelaunch/cubelaunch.php:1864
+#: cubelaunch.php:587
+#: cubelaunch.php:1260
+#: cubelaunch.php:1459
+#: cubelaunch.php:1743
 msgid "Clickable URL"
 msgstr ""
 
 #. translators: %s is your site’s main URL, wrapped in <strong>.
-#: cubelaunch.php:769
-#: cubelaunch/cubelaunch.php:769
+#: cubelaunch.php:696
 #, php-format
 msgid "To view the coming‑soon page as a visitor, open your site's main URL (<strong>%s</strong>) in an Incognito/Private window, a different browser, or another device where you are not logged in.<br>Remember to clear any caching and refresh (Ctrl+F5 / Cmd+Shift+R) to see saved changes."
 msgstr ""
 
-#: cubelaunch.php:849
-#: cubelaunch/cubelaunch.php:849
+#: cubelaunch.php:776
 msgid "To collect visitors' details, paste your form shortcode (e.g., from Contact Form 7, Gravity Forms) or HTML embed code from your email marketing service here."
 msgstr ""
 
-#: cubelaunch.php:851
-#: cubelaunch/cubelaunch.php:851
+#: cubelaunch.php:778
 msgid "This form will be displayed on the Coming Soon page if \"Display Subscription Form\" is checked."
 msgstr ""
 
-#: cubelaunch.php:864
-#: cubelaunch/cubelaunch.php:864
+#: cubelaunch.php:791
 msgid "Display a small credit in the Coming-Soon page footer."
 msgstr ""
 
-#: cubelaunch.php:887
-#: cubelaunch.php:954
-#: cubelaunch/cubelaunch.php:887
-#: cubelaunch/cubelaunch.php:954
+#: cubelaunch.php:814
+#: cubelaunch.php:881
 msgid "None (Use Media Below)"
 msgstr ""
 
-#: cubelaunch.php:889
-#: cubelaunch.php:958
-#: cubelaunch/cubelaunch.php:889
-#: cubelaunch/cubelaunch.php:958
+#: cubelaunch.php:816
+#: cubelaunch.php:885
 msgid "Stock Chart (Available in Pro)"
 msgstr ""
 
-#: cubelaunch.php:890
-#: cubelaunch.php:961
-#: cubelaunch/cubelaunch.php:890
-#: cubelaunch/cubelaunch.php:961
+#: cubelaunch.php:817
+#: cubelaunch.php:888
 msgid "Crypto Chart (Available in Pro)"
 msgstr ""
 
-#: cubelaunch.php:894
-#: cubelaunch/cubelaunch.php:894
+#: cubelaunch.php:821
 msgid "Select data source for this face. Charts are a Pro feature and require API keys."
 msgstr ""
 
-#: cubelaunch.php:907
-#: cubelaunch.php:922
-#: cubelaunch.php:983
-#: cubelaunch.php:990
-#: cubelaunch.php:1546
-#: cubelaunch.php:1558
-#: cubelaunch.php:1855
-#: cubelaunch.php:1866
-#: cubelaunch/cubelaunch.php:907
-#: cubelaunch/cubelaunch.php:922
-#: cubelaunch/cubelaunch.php:983
-#: cubelaunch/cubelaunch.php:990
-#: cubelaunch/cubelaunch.php:1546
-#: cubelaunch/cubelaunch.php:1558
-#: cubelaunch/cubelaunch.php:1855
-#: cubelaunch/cubelaunch.php:1866
+#: cubelaunch.php:834
+#: cubelaunch.php:849
+#: cubelaunch.php:910
+#: cubelaunch.php:917
+#: cubelaunch.php:1449
+#: cubelaunch.php:1461
+#: cubelaunch.php:1734
+#: cubelaunch.php:1745
 msgid "Available in Pro"
 msgstr ""
 
-#: cubelaunch.php:909
-#: cubelaunch.php:1548
-#: cubelaunch.php:1857
-#: cubelaunch/cubelaunch.php:909
-#: cubelaunch/cubelaunch.php:1548
-#: cubelaunch/cubelaunch.php:1857
+#: cubelaunch.php:836
+#: cubelaunch.php:1451
+#: cubelaunch.php:1736
 msgid "Rotate image or video textures."
 msgstr ""
 
-#: cubelaunch.php:923
-#: cubelaunch.php:1559
-#: cubelaunch.php:1867
-#: cubelaunch/cubelaunch.php:923
-#: cubelaunch/cubelaunch.php:1559
-#: cubelaunch/cubelaunch.php:1867
+#: cubelaunch.php:850
+#: cubelaunch.php:1462
+#: cubelaunch.php:1746
 msgid "Make this face link to a URL."
 msgstr ""
 
-#: cubelaunch.php:976
-#: cubelaunch/cubelaunch.php:976
+#: cubelaunch.php:903
 msgid "API & Pro License"
 msgstr ""
 
-#: cubelaunch.php:977
-#: cubelaunch/cubelaunch.php:977
+#: cubelaunch.php:904
 msgid "Enter API keys and your license key after upgrading to CubeLaunch Pro to unlock Stock/Crypto charts and other premium features."
 msgstr ""
 
-#: cubelaunch.php:981
-#: cubelaunch/cubelaunch.php:981
+#: cubelaunch.php:908
 msgid "StockData.org API Key"
 msgstr ""
 
-#: cubelaunch.php:984
-#: cubelaunch/cubelaunch.php:984
+#: cubelaunch.php:911
 msgid "Required for Stock Charts. (Free API key available, no payment method needed.)"
 msgstr ""
 
-#: cubelaunch.php:988
-#: cubelaunch/cubelaunch.php:988
+#: cubelaunch.php:915
 msgid "CoinGecko API Key"
 msgstr ""
 
-#: cubelaunch.php:991
-#: cubelaunch/cubelaunch.php:991
+#: cubelaunch.php:918
 msgid "Required for Crypto Charts. (Free API key available, no payment method needed.)"
 msgstr ""
 
-#: cubelaunch.php:995
-#: cubelaunch/cubelaunch.php:995
+#: cubelaunch.php:922
 msgid "CubeLaunch Pro License Key"
 msgstr ""
 
-#: cubelaunch.php:997
-#: cubelaunch/cubelaunch.php:997
+#: cubelaunch.php:924
 msgid "Enter your license key after purchase"
 msgstr ""
 
-#: cubelaunch.php:998
-#: cubelaunch/cubelaunch.php:998
+#: cubelaunch.php:925
 msgid "Upgrade to Pro"
 msgstr ""
 
-#: cubelaunch.php:1034
-#: cubelaunch.php:1598
-#: cubelaunch/cubelaunch.php:1034
-#: cubelaunch/cubelaunch.php:1598
+#: cubelaunch.php:961
+#: cubelaunch.php:1501
 msgid "Image"
 msgstr ""
 
-#: cubelaunch.php:1035
-#: cubelaunch.php:1599
-#: cubelaunch/cubelaunch.php:1035
-#: cubelaunch/cubelaunch.php:1599
+#: cubelaunch.php:962
+#: cubelaunch.php:1502
 msgid "Video (Available in Pro)"
 msgstr ""
 
-#: cubelaunch.php:1045
-#: cubelaunch/cubelaunch.php:1045
+#: cubelaunch.php:972
 msgid "Enter Image URL or Upload"
 msgstr ""
 
-#: cubelaunch.php:1051
-#: cubelaunch.php:1618
-#: cubelaunch/cubelaunch.php:1051
-#: cubelaunch/cubelaunch.php:1618
+#: cubelaunch.php:978
+#: cubelaunch.php:1521
 msgid "Upload Image"
 msgstr ""
 
-#: cubelaunch.php:1055
-#: cubelaunch.php:1621
-#: cubelaunch/cubelaunch.php:1055
-#: cubelaunch/cubelaunch.php:1621
+#: cubelaunch.php:982
+#: cubelaunch.php:1524
 msgid "Remove"
 msgstr ""
 
-#: cubelaunch.php:1058
-#: cubelaunch/cubelaunch.php:1058
+#: cubelaunch.php:985
 msgid "Image Preview"
 msgstr ""
 
-#: cubelaunch.php:1062
-#: cubelaunch.php:1630
-#: cubelaunch/cubelaunch.php:1062
-#: cubelaunch/cubelaunch.php:1630
+#: cubelaunch.php:989
+#: cubelaunch.php:1533
 msgid "Note: Media for pyramid sides will be cropped/masked into a triangle."
 msgstr ""
 
-#: cubelaunch.php:1108
-#: cubelaunch.php:1489
-#: cubelaunch/cubelaunch.php:1108
-#: cubelaunch/cubelaunch.php:1489
-msgid "Face Settings"
-msgstr ""
-
-#: cubelaunch.php:1117
-#: cubelaunch/cubelaunch.php:1117
+#: cubelaunch.php:1030
+#: cubelaunch.php:1045
 msgid "Save Changes"
 msgstr ""
 
-#: cubelaunch.php:1167
-#: cubelaunch/cubelaunch.php:1167
+#: cubelaunch.php:1036
+#: cubelaunch.php:1392
+msgid "Face Settings"
+msgstr ""
+
+#: cubelaunch.php:1070
 msgid "You do not have permission to upload files."
 msgstr ""
 
-#: cubelaunch.php:1173
-#: cubelaunch/cubelaunch.php:1173
+#: cubelaunch.php:1076
 msgid "No file provided."
 msgstr ""
 
-#: cubelaunch.php:1214
-#: cubelaunch/cubelaunch.php:1214
+#: cubelaunch.php:1117
 msgid "Unsupported file type."
 msgstr ""
 
 #. translators: %d: size in MB.
-#: cubelaunch.php:1224
-#: cubelaunch/cubelaunch.php:1224
+#: cubelaunch.php:1127
 #, php-format
 msgid "File size exceeds the maximum allowed size of %d MB."
 msgstr ""
 
 #. translators: 1: width in px, 2: height in px.
-#: cubelaunch.php:1239
-#: cubelaunch/cubelaunch.php:1239
+#: cubelaunch.php:1142
 #, php-format
 msgid "Image dimensions are too small. Minimum size is %1$d×%2$d pixels."
 msgstr ""
 
-#: cubelaunch.php:1259
-#: cubelaunch/cubelaunch.php:1259
+#: cubelaunch.php:1162
 msgid "Invalid file type after upload."
 msgstr ""
 
-#: cubelaunch.php:1270
-#: cubelaunch/cubelaunch.php:1270
+#: cubelaunch.php:1173
 msgid "Error uploading file."
 msgstr ""
 
-#: cubelaunch.php:1285
-#: cubelaunch/cubelaunch.php:1285
+#: cubelaunch.php:1188
 msgid "Unauthorized"
 msgstr ""
 
-#: cubelaunch.php:1319
-#: cubelaunch.php:1521
-#: cubelaunch.php:1835
-#: cubelaunch/cubelaunch.php:1319
-#: cubelaunch/cubelaunch.php:1521
-#: cubelaunch/cubelaunch.php:1835
+#: cubelaunch.php:1222
+#: cubelaunch.php:1424
+#: cubelaunch.php:1714
 msgid "Data Source"
 msgstr ""
 
-#: cubelaunch.php:1377
-#: cubelaunch/cubelaunch.php:1377
+#: cubelaunch.php:1280
 msgctxt "Post type general name"
 msgid "CubeLaunch Shapes"
 msgstr ""
 
-#: cubelaunch.php:1378
-#: cubelaunch/cubelaunch.php:1378
+#: cubelaunch.php:1281
 msgctxt "Post type singular name"
 msgid "CubeLaunch Shape"
 msgstr ""
 
-#: cubelaunch.php:1379
-#: cubelaunch/cubelaunch.php:1379
+#: cubelaunch.php:1282
 msgctxt "Admin Menu text"
 msgid "CubeLaunch"
 msgstr ""
 
-#: cubelaunch.php:1380
-#: cubelaunch/cubelaunch.php:1380
+#: cubelaunch.php:1283
 msgctxt "Add New on Toolbar"
 msgid "CubeLaunch Shape"
 msgstr ""
 
-#: cubelaunch.php:1381
-#: cubelaunch/cubelaunch.php:1381
+#: cubelaunch.php:1284
 msgid "Add New"
 msgstr ""
 
-#: cubelaunch.php:1382
-#: cubelaunch/cubelaunch.php:1382
+#: cubelaunch.php:1285
 msgid "Add New Shape Configuration"
 msgstr ""
 
-#: cubelaunch.php:1383
-#: cubelaunch/cubelaunch.php:1383
+#: cubelaunch.php:1286
 msgid "New Shape Configuration"
 msgstr ""
 
-#: cubelaunch.php:1384
-#: cubelaunch/cubelaunch.php:1384
+#: cubelaunch.php:1287
 msgid "Edit Shape Configuration"
 msgstr ""
 
-#: cubelaunch.php:1385
-#: cubelaunch/cubelaunch.php:1385
+#: cubelaunch.php:1288
 msgid "View Shape Configuration"
 msgstr ""
 
-#: cubelaunch.php:1386
-#: cubelaunch/cubelaunch.php:1386
+#: cubelaunch.php:1289
 msgid "Shapes for Pages & Posts"
 msgstr ""
 
-#: cubelaunch.php:1387
-#: cubelaunch/cubelaunch.php:1387
+#: cubelaunch.php:1290
 msgid "Search Shape Configurations"
 msgstr ""
 
-#: cubelaunch.php:1388
-#: cubelaunch/cubelaunch.php:1388
+#: cubelaunch.php:1291
 msgid "Parent Shape Configuration:"
 msgstr ""
 
-#: cubelaunch.php:1389
-#: cubelaunch/cubelaunch.php:1389
+#: cubelaunch.php:1292
 msgid "No shape configurations found."
 msgstr ""
 
-#: cubelaunch.php:1390
-#: cubelaunch/cubelaunch.php:1390
+#: cubelaunch.php:1293
 msgid "No shape configurations found in Trash."
 msgstr ""
 
-#: cubelaunch.php:1421
-#: cubelaunch/cubelaunch.php:1421
+#: cubelaunch.php:1324
 msgid "Shape Configuration"
 msgstr ""
 
-#: cubelaunch.php:1446
-#: cubelaunch/cubelaunch.php:1446
+#: cubelaunch.php:1349
 msgid "Shape Type"
 msgstr ""
 
-#: cubelaunch.php:1452
-#: cubelaunch/cubelaunch.php:1452
+#: cubelaunch.php:1355
 msgid "Cube"
 msgstr ""
 
-#: cubelaunch.php:1455
-#: cubelaunch/cubelaunch.php:1455
+#: cubelaunch.php:1358
 msgid "Pyramid"
 msgstr ""
 
-#: cubelaunch.php:1459
-#: cubelaunch/cubelaunch.php:1459
+#: cubelaunch.php:1362
 msgid "Select the 3D shape. Changing this will reload face settings below (unsaved changes may be lost)."
 msgstr ""
 
-#: cubelaunch.php:1480
-#: cubelaunch/cubelaunch.php:1480
+#: cubelaunch.php:1383
 msgid "Default background color for this shape instance."
 msgstr ""
 
-#: cubelaunch.php:1625
-#: cubelaunch/cubelaunch.php:1625
+#: cubelaunch.php:1528
 msgid "Media Preview"
 msgstr ""
 
-#: cubelaunch.php:1789
-#: cubelaunch/cubelaunch.php:1789
+#: cubelaunch.php:1668
 msgid "Permission denied."
 msgstr ""
 
-#: cubelaunch.php:1797
-#: cubelaunch/cubelaunch.php:1797
+#: cubelaunch.php:1676
 msgid "Invalid input."
 msgstr ""
 
-#: cubelaunch.php:1802
-#: cubelaunch/cubelaunch.php:1802
+#: cubelaunch.php:1681
 msgid "Permission denied for this post."
 msgstr ""
 
-#: cubelaunch.php:2011
-#: cubelaunch/cubelaunch.php:2011
-msgid "CubeLaunch dimensions preview – shape spins and zooms (pinch) within it on the front‑end. Save and view the page to see your 3D shape."
+#. translators: 1: shortcode example, 2: CSS example
+#: cubelaunch.php:1894
+#, php-format
+msgid "CubeLaunch dimensions preview – shape spins and zooms (pinch) within it on the front-end. Save and view the page to see your 3D shape. Too big? Add a class on the shortcode, e.g. %1$s, and set max-width in Custom CSS, e.g. %2$s"
 msgstr ""
 
-#: cubelaunch.php:2122
-#: cubelaunch/cubelaunch.php:2122
+#: cubelaunch.php:2007
 msgid "ID"
 msgstr ""
 
-#: cubelaunch.php:2123
-#: cubelaunch/cubelaunch.php:2123
+#: cubelaunch.php:2008
 msgid "Shortcode"
 msgstr ""
 
-#: cubelaunch.php:2146
-#: cubelaunch/cubelaunch.php:2146
+#: cubelaunch.php:2031
 msgid "Copy and paste this shortcode into your posts or pages."
 msgstr ""
 
-#: cubelaunch.php:2254
-#: cubelaunch/cubelaunch.php:2254
+#: cubelaunch.php:2139
 msgid "CubeLaunch Shape: No shape selected. Please choose a shape in the block settings."
 msgstr ""
 
 #. translators: %s is the numeric post‑ID of the CubeLaunch shape.
-#: cubelaunch.php:2266
-#: cubelaunch/cubelaunch.php:2266
+#: cubelaunch.php:2151
 #, php-format
 msgid "CubeLaunch Shape: Configuration for ID %s not found or invalid."
 msgstr ""
 
-#: cubelaunch.php:2401
-#: cubelaunch/cubelaunch.php:2401
+#: cubelaunch.php:2287
 msgid "CubeLaunch tips"
 msgstr ""
 
-#: cubelaunch.php:2404
-#: cubelaunch/cubelaunch.php:2404
+#: cubelaunch.php:2290
 msgid "Create your 3D shape configurations here. Add them to posts or pages via the <strong>“CubeLaunch Shape”</strong> block, or paste the shortcode into widgets, page builders, or the classic editor."
 msgstr ""
 
-#: cubelaunch.php:2411
-#: cubelaunch/cubelaunch.php:2411
+#: cubelaunch.php:2297
 msgid "On phones we auto-limit cube size and add slim “scroll rails” around the canvas so pages still scroll naturally."
 msgstr ""
 
-#: cubelaunch.php:2417
-#: cubelaunch/cubelaunch.php:2417
+#: cubelaunch.php:2303
 msgid "Read the guide →"
 msgstr ""
 
-#: cubelaunch.php:2422
-#: cubelaunch/cubelaunch.php:2422
+#: cubelaunch.php:2308
 msgid "Per‑instance sizing (example):"
 msgstr ""
 
-#: cubelaunch.php:2429
-#: cubelaunch/cubelaunch.php:2429
+#: cubelaunch.php:2315
 msgid "Add a class on the block (Advanced → Additional CSS class) or on the shortcode:"
 msgstr ""
 
-#: cubelaunch.php:2434
-#: cubelaunch/cubelaunch.php:2434
+#: cubelaunch.php:2320
 msgid "Don’t show again"
 msgstr ""
 
+#: includes/coming-soon.php:170
+msgid "Public API access is temporarily unavailable while this site is coming soon."
+msgstr ""
+
+#: includes/coming-soon.php:178
+msgid "Coming Soon"
+msgstr ""
+
+#: includes/coming-soon.php:196
+msgid "Displayed after the site title in browser tabs and search results. Leave blank to use the site title alone."
+msgstr ""
+
 #: build/index.js:1
-#: cubelaunch/build/index.js:1
-#: src/block/edit.js:54
 msgid "— Select a Shape —"
 msgstr ""
 
 #: build/index.js:1
-#: cubelaunch/build/index.js:1
-#: src/block/edit.js:56
 msgid "No shapes found or unable to load."
 msgstr ""
 
 #: build/index.js:1
-#: cubelaunch/build/index.js:1
-#: src/block/edit.js:58
 msgid "Loading shapes..."
 msgstr ""
 
 #: build/index.js:1
-#: cubelaunch/build/index.js:1
-#: src/block/edit.js:69
 msgid "Small"
 msgstr ""
 
 #: build/index.js:1
-#: cubelaunch/build/index.js:1
-#: src/block/edit.js:70
 msgid "Medium"
 msgstr ""
 
 #: build/index.js:1
-#: cubelaunch/build/index.js:1
-#: src/block/edit.js:71
 msgid "Large"
 msgstr ""
 
 #: build/index.js:1
-#: cubelaunch/build/index.js:1
-#: src/block/edit.js:87
 msgid "Shape Settings"
 msgstr ""
 
 #: build/index.js:1
-#: cubelaunch/build/index.js:1
-#: src/block/edit.js:90
 msgid "Select Configured Shape"
 msgstr ""
 
 #: build/index.js:1
-#: cubelaunch/build/index.js:1
-#: src/block/edit.js:98
 msgid "No published CubeLaunch Shapes found. Please create one under CubeLaunch -> All Shape Configurations."
 msgstr ""
 
 #: build/index.js:1
-#: cubelaunch/build/index.js:1
-#: src/block/edit.js:104
-#: src/block/edit.js:105
 msgid "Display Size"
 msgstr ""
 
 #: build/index.js:1
-#: cubelaunch/build/index.js:1
-#: src/block/edit.js:118
 msgid "Select the approximate display size for the shape container."
 msgstr ""
 
 #: build/index.js:1
-#: cubelaunch/build/index.js:1
-#: src/block/edit.js:123
 msgid "Override Background Color"
 msgstr ""
 
 #: build/index.js:1
-#: cubelaunch/build/index.js:1
-#: src/block/edit.js:131
 msgid "Optionally override the background color set in the Shape Configuration."
 msgstr ""
 
 #: build/index.js:1
-#: cubelaunch/build/index.js:1
-#: src/block/edit.js:146
 msgid "CubeLaunch Shape"
 msgstr ""
 
 #: build/index.js:1
-#: cubelaunch/build/index.js:1
-#: src/block/edit.js:147
 msgid "Select a configured shape from the settings panel on the right."
 msgstr ""
 
 #: build/index.js:1
-#: cubelaunch/build/index.js:1
-#: src/block/edit.js:154
 msgid "Selected Shape:"
 msgstr ""
 
 #: build/index.js:1
-#: cubelaunch/build/index.js:1
-#: src/block/edit.js:158
 msgid "Size:"
 msgstr ""
 
 #: build/index.js:1
-#: cubelaunch/build/index.js:1
-#: src/block/edit.js:161
 msgid "(Preview not available in editor. Shape will render on frontend.)"
 msgstr ""
 
 #: build/index.js:1
-#: cubelaunch/build/index.js:1
-#: src/block/edit.js:169
 msgid "Add caption..."
 msgstr ""
 
 #: build/block/block.json
-#: cubelaunch/build/block/block.json
-#: src/block/block.json
 msgctxt "block title"
 msgid "CubeLaunch Shape"
 msgstr ""
 
 #: build/block/block.json
-#: cubelaunch/build/block/block.json
-#: src/block/block.json
 msgctxt "block description"
 msgid "Embeds a configured CubeLaunch 3D shape."
 msgstr ""
 
 #: build/block/block.json
-#: cubelaunch/build/block/block.json
-#: src/block/block.json
 msgctxt "block keyword"
 msgid "cubelaunch"
 msgstr ""
 
 #: build/block/block.json
-#: cubelaunch/build/block/block.json
-#: src/block/block.json
 msgctxt "block keyword"
 msgid "shape"
 msgstr ""
 
 #: build/block/block.json
-#: cubelaunch/build/block/block.json
-#: src/block/block.json
 msgctxt "block keyword"
 msgid "3d"
 msgstr ""
 
 #: build/block/block.json
-#: cubelaunch/build/block/block.json
-#: src/block/block.json
 msgctxt "block keyword"
 msgid "webgl"
 msgstr ""
 
 #: build/block/block.json
-#: cubelaunch/build/block/block.json
-#: src/block/block.json
 msgctxt "block keyword"
 msgid "cube"
 msgstr ""
 
 #: build/block/block.json
-#: cubelaunch/build/block/block.json
-#: src/block/block.json
 msgctxt "block keyword"
 msgid "pyramid"
 msgstr ""

@@ -6,12 +6,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 /*
 Plugin Name: CubeLaunch
 Description: Displays rotatable shapes with customisable faces for shortcode or block editor insertion, or a separate Coming Soon override.
-Version: 1.0.3
+Version: 1.0.4
 Author: DigiBrief
 Text Domain: cubelaunch
 License: GPLv2 or later 
 License URI: https://www.gnu.org/licenses/gpl-2.0.html 
-Requires at least: 5.8 
+Requires at least: 6.6
 Requires PHP: 7.4
 Domain Path: /languages
 */
@@ -30,8 +30,10 @@ if ( ! defined( 'CUBELAUNCH_MAIN_FILE' ) ) {
 
 // --- Define Core Version Constant ---
 if ( ! defined( 'CUBELAUNCH_CORE_VERSION' ) ) {
-    define( 'CUBELAUNCH_CORE_VERSION', '1.0.3' );
+    define( 'CUBELAUNCH_CORE_VERSION', '1.0.4' );
 }
+
+require_once __DIR__ . '/includes/coming-soon.php';
 
 // --- Show ‘Launching with CubeLaunch’ credit link ---
 function cubelaunch_activate() {
@@ -93,13 +95,7 @@ function cubelaunch_enqueue_scripts() {
         $options = [];
     }
 
-        $pagenow   = isset( $GLOBALS['pagenow'] ) ? $GLOBALS['pagenow'] : '';
-        $not_login = ( $pagenow !== 'wp-login.php' && $pagenow !== 'wp-register.php' );
-
-    $is_coming_soon_active = ! empty( $options['enable_coming_soon'] )
-        && ! is_user_logged_in()
-        && ! is_admin()
-        && $not_login; 
+    $is_coming_soon_active = cubelaunch_should_gate_public_request();
 
     if ( $is_coming_soon_active ) {
         $load_scripts = true;
@@ -119,19 +115,6 @@ function cubelaunch_enqueue_scripts() {
         // Coming Soon page specific data
         if ( $is_coming_soon_active ) {
             $coming_soon_config = cubelaunch_get_shape_configuration( 0 );
-            if ( $coming_soon_config ) {
-                $js_data_for_coming_soon = [
-                    'canvasId'       => 'cubelaunch-instance-coming-soon-canvas',
-                    'config'         => $coming_soon_config,
-                    'configOverride' => [],
-                    'context'        => 'coming_soon',
-                ];
-                wp_localize_script(
-                    'cubelaunch-webgl',
-                    'cubelaunchData',
-                    $js_data_for_coming_soon
-                );
-            }
         }
 
         // --- Inline styles for Coming Soon page only ---
@@ -173,6 +156,27 @@ function cubelaunch_enqueue_scripts() {
 add_action( 'wp_enqueue_scripts', 'cubelaunch_enqueue_scripts' );
 
 
+/** Expose the shared matrix API to both current and legacy renderer modules. */
+function cubelaunch_add_matrix_compat() {
+    static $added = false;
+    if ( $added ) {
+        return;
+    }
+    // Classic inline code runs immediately after the library, before deferred
+    // Core/Pro modules (including older Pro's unqualified mat4 references).
+    $added = wp_add_inline_script( 'gl-matrix', <<<'JS'
+(function (root) {
+    var matrix = root.glMatrix && root.glMatrix.mat4 || root.mat4;
+    var methods = ['create', 'perspective', 'translate', 'rotateX', 'rotateY', 'rotateZ', 'multiply', 'scale', 'invert', 'transpose'];
+    if (!matrix || methods.some(function (name) { return typeof matrix[name] !== 'function'; })) {
+        throw new Error('CubeLaunch: compatible gl-matrix mat4 API is unavailable.');
+    }
+    root.mat4 = matrix;
+})(window);
+JS
+    , 'after' );
+}
+
 /**
  * Enqueue CubeLaunch frontend assets (scripts, styles, localizations).
  * Runs at most once per request.
@@ -193,9 +197,10 @@ function cubelaunch_do_enqueue_scripts() {
         'gl-matrix',
         plugins_url( '/vendor/js/gl-matrix-min.js', __FILE__ ),
         [],
-        '2.8.1',
+        '3.4.4',
         true // footer
     );
+    cubelaunch_add_matrix_compat();
 
     // Main WebGL
     wp_enqueue_script(
@@ -294,8 +299,8 @@ function cubelaunch_enqueue_admin_scripts($hook) {
     wp_enqueue_script('wp-color-picker');
     wp_enqueue_style('wp-color-picker');
 
-    wp_enqueue_script('cropper-js', plugins_url('/vendor/js/cropper.min.js', __FILE__), ['jquery'], '1.5.12', true);
-    wp_enqueue_style('cropper-css', plugins_url('/vendor/css/cropper.min.css', __FILE__), [], '1.5.12');
+    wp_enqueue_script('cropper-js', plugins_url('/vendor/js/cropper.min.js', __FILE__), ['jquery'], '1.7.0', true);
+    wp_enqueue_style('cropper-css', plugins_url('/vendor/css/cropper.min.css', __FILE__), [], '1.7.0');
 
     wp_enqueue_script(
         'cubelaunch-admin',
@@ -481,6 +486,10 @@ function cubelaunch_settings_page_callback() {
  */
 function cubelaunch_settings_init() {
     register_setting('cubelaunchSettings', 'cubelaunch_settings', 'cubelaunch_settings_sanitize');
+    register_setting( 'cubelaunchSettings', 'cubelaunch_coming_soon_title_suffix', [
+        'type' => 'string',
+        'sanitize_callback' => 'cubelaunch_sanitize_coming_soon_title_suffix',
+    ] );
 
     add_settings_section('cubelaunch_general_section', __('General Settings', 'cubelaunch'), '', 'cubelaunch_general_settings'); 
 
@@ -489,6 +498,7 @@ function cubelaunch_settings_init() {
 
     add_settings_field('display_title', __('Display Title', 'cubelaunch'), 'cubelaunch_display_title_render', 'cubelaunch_general_settings', 'cubelaunch_general_section');
     add_settings_field('cubelaunch_title', __('Coming Soon Title', 'cubelaunch'), 'cubelaunch_title_render', 'cubelaunch_general_settings', 'cubelaunch_general_section');
+    add_settings_field( 'cubelaunch_coming_soon_title_suffix', __( 'Browser / Search Title Suffix', 'cubelaunch' ), 'cubelaunch_browser_title_suffix_render', 'cubelaunch_general_settings', 'cubelaunch_general_section' );
     add_settings_field('display_about_text', __('Display About Text', 'cubelaunch'), 'cubelaunch_display_about_text_render', 'cubelaunch_general_settings', 'cubelaunch_general_section');
     add_settings_field('cubelaunch_about_text', __('About Text', 'cubelaunch'), 'cubelaunch_about_text_render', 'cubelaunch_general_settings', 'cubelaunch_general_section');
     add_settings_field('display_subscription_form', __('Display Subscription Form', 'cubelaunch'), 'cubelaunch_display_subscription_form_render', 'cubelaunch_general_settings', 'cubelaunch_general_section');
@@ -586,173 +596,84 @@ function cubelaunch_settings_init() {
  add_action('admin_init', 'cubelaunch_settings_init');
 
 
- function cubelaunch_settings_sanitize($input) {
-    if ( function_exists('cubelaunch_is_pro') && cubelaunch_is_pro() ) {
-        return is_array($input) ? $input : [];
+/**
+ * Only Settings API form submissions are partial updates. AJAX/cron callers pass
+ * complete option values; merging those would restore deliberately removed keys.
+ * options.php performs the nonce and capability checks before sanitization.
+ */
+function cubelaunch_is_settings_form_submission() {
+    // Keep the group/action checks: options.php also handles other settings forms.
+    // Its Settings API save handler verifies capability and nonce before sanitization.
+    // phpcs:disable WordPress.Security.NonceVerification.Missing -- Read-only context detection in a Settings API sanitizer; options.php verifies the nonce.
+    return isset( $GLOBALS['pagenow'], $_POST['option_page'], $_POST['action'] )
+        && 'options.php' === $GLOBALS['pagenow']
+        && 'cubelaunchSettings' === $_POST['option_page']
+        && 'update' === $_POST['action'];
+    // phpcs:enable WordPress.Security.NonceVerification.Missing
+}
+
+function cubelaunch_settings_sanitize( $input ) {
+    // Delegate only when Pro's data sanitizer is actually registered.
+    if ( false !== has_filter( 'sanitize_option_cubelaunch_settings', 'cubelaunch_pro_filter_settings_sanitize' ) ) {
+        return is_array( $input ) ? $input : [];
     }
+    $input = is_array( $input ) ? $input : [];
+    $existing = get_option( 'cubelaunch_settings', [] );
+    $options = cubelaunch_is_settings_form_submission() && is_array( $existing ) ? $existing : $input;
+    return cubelaunch_sanitize_core_settings( $input, $options );
+}
 
-    $existing_options = get_option('cubelaunch_settings', []);
-    if (!is_array($existing_options)) $existing_options = [];
-
-    $options = $existing_options;
-
-    $boolean_fields = [
-        'enable_coming_soon',
-        'display_title',
-        'display_about_text',
-        'display_subscription_form',
-        'show_credit_link'
-    ];
-    foreach ( $boolean_fields as $field ) {
-        $options[ $field ] = ( isset( $input[ $field ] ) && $input[ $field ] === '1' )
-            ? 1   
-            : 0;  
-    }
-
-    $current_shape = isset($existing_options['selected_shape']) ? $existing_options['selected_shape'] : 'cube'; 
-    if (isset($input['selected_shape']) && in_array($input['selected_shape'], ['cube', 'pyramid'])) {
-        $current_shape = sanitize_text_field($input['selected_shape']);
-    }
-    $options['selected_shape'] = $current_shape; 
-
-    $options['cubelaunch_title'] = isset($input['cubelaunch_title']) ? wp_kses_post($input['cubelaunch_title']) : ($existing_options['cubelaunch_title'] ?? '');
-    $options['cubelaunch_about_text'] = isset($input['cubelaunch_about_text']) ? wp_kses_post($input['cubelaunch_about_text']) : ($existing_options['cubelaunch_about_text'] ?? '');
-
-    
-    if (isset($input['subscription_form_integration'])) {
-        $sanitized_form_code = wp_kses_post( $input['subscription_form_integration'] );
-        if (!empty(trim($sanitized_form_code))) {
-             $options['subscription_form_integration'] = $sanitized_form_code;
-        } else {
-            unset($options['subscription_form_integration']);
+/** Sanitize submitted Core fields without changing fields omitted by a form. */
+function cubelaunch_sanitize_core_settings( $input, $options, $include_faces = true ) {
+    foreach ( [ 'enable_coming_soon', 'display_title', 'display_about_text', 'display_subscription_form', 'show_credit_link' ] as $field ) {
+        if ( array_key_exists( $field, $input ) ) {
+            $options[ $field ] = is_scalar( $input[ $field ] ) && '1' === (string) $input[ $field ] ? 1 : 0;
         }
-    } else {
-        unset($options['subscription_form_integration']);
     }
-
-    $color_fields = [ 'background_color', 'text_color' ];
-    foreach ($color_fields as $field) {
-        // Simplified default color logic
-        $default_color = ($field === 'background_color') ? '#000000' : '#FFFFFF';
-        $submitted_color = isset($input[$field]) ? sanitize_hex_color($input[$field]) : null;
-        $options[$field] = $submitted_color ?: ($existing_options[$field] ?? $default_color);
+    if ( array_key_exists( 'selected_shape', $input ) ) {
+        $options['selected_shape'] = in_array( $input['selected_shape'], [ 'cube', 'pyramid' ], true ) ? $input['selected_shape'] : 'cube';
     }
-
-    
-        $face_count = ($current_shape === 'pyramid') ? 5 : 6;
-
-        for ($i = 1; $i <= $face_count; $i++) {
-            $data_source_key        = $current_shape . '_face_' . $i . '_data_source';
-            $media_type_key         = $current_shape . '_face_' . $i . '_media_type';
-            $media_key              = $current_shape . '_face_' . $i . '_media';
-            $options[ $data_source_key ] = 'none';
-            $options[ $media_type_key ] = 'image';
-
-            $video_extensions = [ 'mp4', 'webm', 'mov', 'ogv' ]; 
-
-            if ( isset( $input[ $media_key ] ) ) {
-                $current_media_url = esc_url_raw( trim( $input[ $media_key ] ) );
-                if ( ! empty( $current_media_url ) ) {
-                    $path = wp_parse_url( $current_media_url, PHP_URL_PATH );
-                    $file_extension = strtolower( pathinfo( $path, PATHINFO_EXTENSION ) );
-
-                    if ( ! in_array( $file_extension, $video_extensions, true ) ) {
-                        $options[ $media_key ] = $current_media_url;
-                    } else {
-                        unset( $options[ $media_key ] );
-                    }
-                } else {
-                    unset( $options[ $media_key ] );
+    foreach ( [ 'cubelaunch_title', 'cubelaunch_about_text', 'subscription_form_integration' ] as $field ) {
+        if ( array_key_exists( $field, $input ) ) {
+            $options[ $field ] = is_string( $input[ $field ] ) ? wp_kses_post( $input[ $field ] ) : '';
+        }
+    }
+    foreach ( [ 'background_color', 'text_color' ] as $field ) {
+        if ( array_key_exists( $field, $input ) ) {
+            $options[ $field ] = sanitize_hex_color( is_string( $input[ $field ] ) ? $input[ $field ] : '' )
+                ?: ( 'background_color' === $field ? '#000000' : '#FFFFFF' );
+        }
+    }
+    if ( array_key_exists( 'show_credit_link', $input ) ) {
+        $existing = get_option( 'cubelaunch_settings', [] );
+        $previous = isset( $existing['show_credit_link'] ) ? (int) $existing['show_credit_link'] : null;
+        $options['credit_link_opted_in'] = 0 === $previous && 1 === $options['show_credit_link']
+            ? 1 : (int) ( $existing['credit_link_opted_in'] ?? 0 );
+    }
+    if ( $include_faces ) {
+        foreach ( [ 'cube' => 6, 'pyramid' => 5 ] as $shape => $count ) {
+            for ( $i = 1; $i <= $count; $i++ ) {
+                $prefix = "{$shape}_face_{$i}_";
+                if ( ! array_key_exists( $prefix . 'media', $input ) ) {
+                    continue;
                 }
-            } else {
-                $existing_url = $existing_options[ $media_key ] ?? '';
-                if ( ! empty( $existing_url ) ) {
-                    $path = wp_parse_url( $existing_url, PHP_URL_PATH );
-                    $file_extension = strtolower( pathinfo( $path, PATHINFO_EXTENSION ) );
-
-                    if ( ! in_array( $file_extension, $video_extensions, true ) ) {
-                        $options[ $media_key ] = $existing_url;
-                    } else {
-                        unset( $options[ $media_key ] );
-                    }
-                } else {
-                    unset( $options[ $media_key ] );
+                // Keep paid configuration available after Pro is deactivated.
+                if ( in_array( $options[ $prefix . 'data_source' ] ?? 'none', [ 'stock', 'crypto' ], true )
+                    || 'video' === ( $options[ $prefix . 'media_type' ] ?? 'image' ) ) {
+                    continue;
                 }
+                $media = is_string( $input[ $prefix . 'media' ] ) ? esc_url_raw( trim( $input[ $prefix . 'media' ] ) ) : '';
+                $path = wp_parse_url( $media, PHP_URL_PATH );
+                if ( in_array( strtolower( pathinfo( is_string( $path ) ? $path : '', PATHINFO_EXTENSION ) ), [ 'mp4', 'webm', 'mov', 'ogv' ], true ) ) {
+                    $media = '';
+                }
+                $options[ $prefix . 'data_source' ] = 'none';
+                $options[ $prefix . 'media_type' ] = 'image';
+                $options[ $prefix . 'media' ] = $media;
             }
-        
-
-            $iex_symbol_key         = $current_shape . '_face_' . $i . '_iex_symbol';
-            $coingecko_id_key       = $current_shape . '_face_' . $i . '_coingecko_id';
-            $coingecko_currency_key = $current_shape . '_face_' . $i . '_coingecko_vs_currency';
-            $coingecko_days_key     = $current_shape . '_face_' . $i . '_coingecko_days';
-            $fallback_image_key     = $current_shape . '_face_' . $i . '_fallback_image';
-            $url_key                = $current_shape . '_face_' . $i . '_url';
-            $rotation_key           = $current_shape . '_face_' . $i . '_rotation';
-
-            unset( $options[ $iex_symbol_key ] );
-            unset( $options[ $coingecko_id_key ] );
-            unset( $options[ $coingecko_currency_key ] );
-            unset( $options[ $coingecko_days_key ] );
-            unset( $options[ $fallback_image_key ] );
-            unset( $options[ $url_key ] );
-            unset( $options[ $rotation_key ] );
-
-        } 
-
-/*
-    // --- Cleanup: Remove options for the *other* shape type ---
-    // This prevents storing outdated 'pyramid_face_X' settings when 'cube' is selected, and vice-versa but will remove other shape's saved face settings if enabled.
-    $other_shape = ($current_shape === 'cube') ? 'pyramid' : 'cube';
-foreach (array_keys($options) as $key) {
-    if (strpos($key, $other_shape . '_face_') === 0) {
-         // Check if the key ends with known suffixes including _rotation
-         $known_suffixes = [
-             '_data_source', '_iex_symbol', '_coingecko_id', '_coingecko_vs_currency',
-             '_coingecko_days', '_media_type', '_media', '_fallback_image', '_url',
-             '_rotation' // <-- ADDED
-         ];
-         $should_unset = false;
-         foreach ($known_suffixes as $suffix) {
-             if (substr($key, -strlen($suffix)) === $suffix) {
-                 $should_unset = true;
-                 break;
-             }
-         }
-         if ($should_unset) {
-             unset($options[$key]);
-         }
-    }
-} */
-
-        /* ---------- credit-link follow logic ---------- */
-        $prev_show = isset( $existing_options['show_credit_link'] )
-            ? (int) $existing_options['show_credit_link']
-            : null;                       // null == first save after install
-        $new_show  = $options['show_credit_link'];
-
-        /*
-        * State table (.org starts at 0 no display guideline 10)
-        * prev_show | new_show | credit_link_opted_in
-        * ----------+----------+---------------------
-        *  null     |   1      | 0   (fresh install, keep no-follow)
-        *  1        |   0      | keep previous value
-        *  0        |   1      | 1   (first explicit opt-in → do-follow)
-        *  1        |   1      | keep previous value
-        *  0        |   0      | keep previous value
-        */
-        if ( $prev_show === 0 && $new_show === 1 ) {
-            // first re-check → editorial opt-in
-            $options['credit_link_opted_in'] = 1;
-        } elseif ( $prev_show === null ) {
-            // initial creation, ensure key exists
-            $options['credit_link_opted_in'] = 0;
-        } else {
-            // keep whatever was there
-            $options['credit_link_opted_in'] = $existing_options['credit_link_opted_in'] ?? 0;
         }
-        /* ---------- /credit-link logic ---------- */
-
-return $options;
+    }
+    return $options;
 }
 
     
@@ -1106,6 +1027,7 @@ function cubelaunch_options_page() {
         <?php
         settings_fields('cubelaunchSettings');
         do_settings_sections('cubelaunch_general_settings'); 
+        submit_button( __( 'Save Changes', 'cubelaunch' ), 'primary', 'cubelaunch_save_general_settings' );
 
         echo '<hr>'; 
 
@@ -1126,32 +1048,7 @@ function cubelaunch_options_page() {
     <?php
 }
 
-/**
- * Overrides the theme template with the Coming Soon template if conditions are met.
- * Hooks into 'template_include'.
- *
- * @param string $template The path to the template file WordPress is about to use.
- * @return string The path to the CubeLaunch Coming Soon template or the original template.
- */
-function cubelaunch_coming_soon_template($template) {
-    $options = get_option('cubelaunch_settings');
-    if (!is_array($options)) {
-        $options = [];
-    }
 
-    $pagenow   = isset( $GLOBALS['pagenow'] ) ? $GLOBALS['pagenow'] : '';
-    $not_login = ( $pagenow !== 'wp-login.php' );
-
-    if ( ! empty( $options['enable_coming_soon'] )
-        && ! is_user_logged_in()
-        && ! is_admin()
-        && $not_login ) { 
-        return plugin_dir_path( __FILE__ ) . 'coming-soon-template.php';
-    }
-
-    return $template;
-}
-add_filter( 'template_include', 'cubelaunch_coming_soon_template' );
 
 // Shortcode for the Cube Canvas used in the Coming Soon template
 function cubelaunch_shortcode() {
@@ -1642,7 +1539,7 @@ function cubelaunch_render_metabox_field_media($args) {
 /**
  * Saves the meta‑box data for the “cubelaunch_shape” CPT (Core version).
  *
- * Handles Shape Type, Background Color, Image Media and cleans up any Pro‑only
+ * Handles Shape Type, Background Color, Image Media and preserves any Pro‑only
  * meta when Pro is inactive.
  *
  * @param int     $post_id The ID of the post being saved.
@@ -1670,7 +1567,7 @@ function cubelaunch_save_shape_meta( $post_id, $post ) {
 	/* ───── Shape type ───── */
 	$old_shape_type = get_post_meta( $post_id, "{$prefix}shape_type", true ) ?: 'cube';
 
-	$shape_type = 'cube';
+	$shape_type = $old_shape_type;
 	if ( isset( $_POST[ "{$prefix}shape_type" ] ) ) {
 		$submitted_shape = sanitize_text_field( wp_unslash( $_POST[ "{$prefix}shape_type" ] ) );
 		if ( in_array( $submitted_shape, [ 'cube', 'pyramid' ], true ) ) {
@@ -1702,6 +1599,15 @@ function cubelaunch_save_shape_meta( $post_id, $post ) {
 		$media_type_key  = "{$prefix}{$shape_type}_face_{$i}_media_type";
 		$media_key       = "{$prefix}{$shape_type}_face_{$i}_media";
 
+		// The inactive Pro editor must not replace stored video/chart configuration
+		// with Core's hidden image/none defaults.
+		if (
+			in_array( get_post_meta( $post_id, $data_source_key, true ), [ 'stock', 'crypto' ], true )
+			|| 'video' === get_post_meta( $post_id, $media_type_key, true )
+		) {
+			continue;
+		}
+
 		update_post_meta( $post_id, $data_source_key, 'none' ); // Core always defaults to none
 
 		/* Media‑type select (image only in Core) */
@@ -1727,7 +1633,7 @@ function cubelaunch_save_shape_meta( $post_id, $post ) {
 
 		if ( '' !== $sanitized_value ) {
 			$path           = wp_parse_url( $sanitized_value, PHP_URL_PATH );
-			$file_extension = strtolower( pathinfo( $path, PATHINFO_EXTENSION ) );
+			$file_extension = strtolower( pathinfo( is_string( $path ) ? $path : '', PATHINFO_EXTENSION ) );
 
 			// Core rejects video URLs in this field
 			if ( in_array( $file_extension, $video_exts, true ) ) {
@@ -1741,43 +1647,9 @@ function cubelaunch_save_shape_meta( $post_id, $post ) {
 			delete_post_meta( $post_id, $media_key );
 		}
 
-		/* Remove Pro‑only meta for this face */
-		$pro_keys = [
-			'_iex_symbol',
-			'_coingecko_id',
-			'_coingecko_vs_currency',
-			'_coingecko_days',
-			'_fallback_image',
-			'_url',
-			'_rotation',
-		];
-		foreach ( $pro_keys as $suffix ) {
-			delete_post_meta( $post_id, "{$prefix}{$shape_type}_face_{$i}{$suffix}" );
-		}
+		// Pro-only metadata belongs to Pro and survives Core-only saves.
 	}
 
-	/* ───── Clean up old‑shape meta if the type was changed ───── */
-	if ( $old_shape_type && $old_shape_type !== $shape_type ) {
-		$other_face_count = ( 'pyramid' === $old_shape_type ) ? 5 : 6;
-		$all_suffixes     = [
-			'data_source',
-			'media_type',
-			'media',
-			'iex_symbol',
-			'coingecko_id',
-			'coingecko_vs_currency',
-			'coingecko_days',
-			'fallback_image',
-			'url',
-			'rotation',
-		];
-
-		for ( $j = 1; $j <= $other_face_count; $j++ ) {
-			foreach ( $all_suffixes as $suf ) {
-				delete_post_meta( $post_id, "{$prefix}{$old_shape_type}_face_{$j}_{$suf}" );
-			}
-		}
-	}
 }
 add_action( 'save_post_cubelaunch_shape', 'cubelaunch_save_shape_meta', 10, 2 );
 
@@ -1953,7 +1825,7 @@ function cubelaunch_get_shape_configuration( $post_id = 0 ) {
 
         if ( ! empty( $media_url ) ) {
             $path           = wp_parse_url( $media_url, PHP_URL_PATH );       
-            $file_extension = strtolower( pathinfo( $path, PATHINFO_EXTENSION ) );
+            $file_extension = strtolower( pathinfo( is_string( $path ) ? $path : '', PATHINFO_EXTENSION ) );
 
             $video_extensions = [ 'mp4', 'webm', 'mov', 'ogv' ];
 

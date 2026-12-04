@@ -8,6 +8,7 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 
 // Delete the main settings option
 delete_option( 'cubelaunch_settings' );
+delete_option( 'cubelaunch_coming_soon_title_suffix' );
 
 // Delete the license status
 delete_option( 'cubelaunch_pro_license_status' );

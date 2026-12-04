@@ -30,6 +30,8 @@
 
 /* Cropper Modal Content Wrapper */
 .cubelaunch-cropper-content {
+    box-sizing: border-box;
+    min-width: 0;
     background: #ffffff; /* White background */
     padding: 20px;
     max-width: 90%; /* Max width relative to viewport */
@@ -46,7 +48,9 @@
 .cubelaunch-cropper-image-wrapper {
     position: relative; /* Context for triangle overlay */
     width: 100%;
-    max-height: calc(85vh - 100px); /* Adjust based on padding/buttons to prevent overflow */
+    max-width: 100%;
+    min-width: 0;
+    max-height: 70vh; /* Former inline limit; mobile sizing is defined below. */
     margin-bottom: 15px;
     overflow: hidden; /* Hide parts of image outside wrapper */
     display: flex; /* Center image inside */
@@ -261,12 +265,23 @@
 @media (max-width: 782px) { /* Standard WP breakpoint */
     /* Cropper Modal Adjustments */
     .cubelaunch-cropper-content {
-        max-width: 95%;
-        max-height: 95vh;
+        width: calc(100vw - 24px);
+        max-width: calc(100% - 24px);
+        max-height: calc(100vh - 24px);
+        max-height: calc(100dvh - 24px);
         padding: 15px;
+        overflow-y: auto; /* Keep controls reachable even on very short screens. */
+    }
+    .cubelaunch-cropper-content > h2,
+    .cubelaunch-cropper-buttons {
+        flex-shrink: 0;
     }
     .cubelaunch-cropper-image-wrapper {
-         max-height: calc(90vh - 80px); /* Adjust height */
+         /* Cropper measures this constrained work area before creating its canvas. */
+         height: clamp(100px, calc(100vh - 180px), 70vh);
+         height: clamp(100px, calc(100dvh - 180px), 70dvh);
+         max-height: none;
+         flex-shrink: 0;
          margin-bottom: 10px;
     }
     .cubelaunch-cropper-buttons {
